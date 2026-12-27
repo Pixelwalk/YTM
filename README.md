@@ -6,11 +6,11 @@ A lightweight, native YouTube Music desktop client for Fedora GNOME built with R
 
 - **Native Fedora GNOME shell** — Built with Rust, GTK4, Libadwaita, and WebKitGTK 6.0 (no Electron).
 - **Persistent sessions** — Stores cookies and login state locally in SQLite (`~/.local/share/ytm/webdata/cookies.sqlite`).
-- **Dynamic theme blending** — Adapts the window chrome to match YouTube Music's live surface colour.
-- **MPRIS2 integration** — Exposes `org.mpris.MediaPlayer2.io.github.pixelwalk.ytm` with live metadata, playback status, and `Seek` / `SetPosition` support.
-- **Native GNOME Shell top-bar player** — Lightweight GNOME Shell 51 extension (`ytm-indicator@pixelwalk.github.io`) featuring:
+- **Dynamic theme blending** — Adapts the window to match YouTube Music's live surface colour.
+- **MPRIS2 integration** — live metadata, playback status, and `Seek` / `SetPosition` support.
+- **Native GNOME Shell top-bar player** — Lightweight GNOME Shell 51 extension featuring:
   - Track title and artist header
-  - Interactive accent-coloured seek slider with `mm:ss / mm:ss` time display
+  - Interactive accent-coloured seek slider
   - Horizontal transport controls (`Previous`, `Play/Pause`, `Next`)
   - Quick actions (`Open Full Player`, `Quit`)
   - Auto-hides cleanly when YTM is not running
