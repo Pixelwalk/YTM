@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+missing_libs=()
+for pc in gtk4 libadwaita-1 webkitgtk-6.0; do
+  if ! command -v pkg-config >/dev/null 2>&1; then
+    echo "Error: pkg-config is not installed. On Fedora, run: sudo dnf install pkgconf-pkg-config" >&2
+    exit 1
+  fi
+  if ! pkg-config --exists "$pc"; then
+    missing_libs+=("$pc")
+  fi
+done
+
+if (( ${#missing_libs[@]} > 0 )); then
+  echo "Error: missing required system libraries: ${missing_libs[*]}" >&2
+  echo "On Fedora, install them with:" >&2
+  echo "  sudo dnf install gtk4-devel libadwaita-devel webkitgtk6.0-devel" >&2
+  exit 1
+fi
+
+echo "==> Building ytm (debug)..."
+cargo build
+
+# Ensure GNOME Shell can map the MPRIS2 DesktopEntry and PNG icons during dev runs.
+data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+apps_dir="$data_home/applications"
+mkdir -p "$apps_dir"
+if [[ -f "$SCRIPT_DIR/data/io.github.pixelwalk.ytm.desktop" ]]; then
+  cp -u "$SCRIPT_DIR/data/io.github.pixelwalk.ytm.desktop" "$apps_dir/io.github.pixelwalk.ytm.desktop"
+fi
+rm -f "$data_home/icons/hicolor/scalable/apps/io.github.pixelwalk.ytm.svg"
+for size in 512x512 256x256 128x128 64x64 48x48; do
+  src_icon="$SCRIPT_DIR/data/icons/hicolor/$size/apps/io.github.pixelwalk.ytm.png"
+  if [[ -f "$src_icon" ]]; then
+    icon_dir="$data_home/icons/hicolor/$size/apps"
+    mkdir -p "$icon_dir"
+    cp -u "$src_icon" "$icon_dir/io.github.pixelwalk.ytm.png"
+  fi
+done
+
+export RUST_LOG="${RUST_LOG:-ytm=debug}"
+echo "==> Launching target/debug/ytm $* (RUST_LOG=$RUST_LOG)"
+exec "$SCRIPT_DIR/target/debug/ytm" "$@"

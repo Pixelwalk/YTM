@@ -1,0 +1,51 @@
+[package]
+name = "ytm"
+version = "0.1.0"
+edition = "2021"
+description = "Native GTK4/Libadwaita/WebKitGTK 6.0 wrapper for YouTube Music"
+license = "MIT"
+
+[dependencies]
+gtk4 = { version = "0.10", features = ["v4_12"] }
+libadwaita = { package = "libadwaita", version = "0.8", features = ["v1_5"] }
+webkit6 = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ksni = "0.3"
+mpris-server = "0.11"
+tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[package.metadata.deb]
+maintainer = "ytm maintainers"
+section = "sound"
+priority = "optional"
+depends = "libgtk-4-1, libadwaita-1-0, libwebkitgtk-6.0-4"
+assets = [
+    ["target/release/ytm", "usr/bin/", "755"],
+    ["data/io.github.pixelwalk.ytm.desktop", "usr/share/applications/", "644"],
+    ["data/icons/hicolor/512x512/apps/io.github.pixelwalk.ytm.png", "usr/share/icons/hicolor/512x512/apps/", "644"],
+    ["data/icons/hicolor/256x256/apps/io.github.pixelwalk.ytm.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+    ["data/icons/hicolor/128x128/apps/io.github.pixelwalk.ytm.png", "usr/share/icons/hicolor/128x128/apps/", "644"],
+    ["data/icons/hicolor/64x64/apps/io.github.pixelwalk.ytm.png", "usr/share/icons/hicolor/64x64/apps/", "644"],
+    ["data/icons/hicolor/48x48/apps/io.github.pixelwalk.ytm.png", "usr/share/icons/hicolor/48x48/apps/", "644"],
+    ["README.md", "usr/share/doc/ytm/README.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/ytm", dest = "/usr/bin/ytm", mode = "755" },
+    { source = "data/io.github.pixelwalk.ytm.desktop", dest = "/usr/share/applications/io.github.pixelwalk.ytm.desktop", mode = "644" },
+    { source = "data/icons/hicolor/512x512/apps/io.github.pixelwalk.ytm.png", dest = "/usr/share/icons/hicolor/512x512/apps/io.github.pixelwalk.ytm.png", mode = "644" },
+    { source = "data/icons/hicolor/256x256/apps/io.github.pixelwalk.ytm.png", dest = "/usr/share/icons/hicolor/256x256/apps/io.github.pixelwalk.ytm.png", mode = "644" },
+    { source = "data/icons/hicolor/128x128/apps/io.github.pixelwalk.ytm.png", dest = "/usr/share/icons/hicolor/128x128/apps/io.github.pixelwalk.ytm.png", mode = "644" },
+    { source = "data/icons/hicolor/64x64/apps/io.github.pixelwalk.ytm.png", dest = "/usr/share/icons/hicolor/64x64/apps/io.github.pixelwalk.ytm.png", mode = "644" },
+    { source = "data/icons/hicolor/48x48/apps/io.github.pixelwalk.ytm.png", dest = "/usr/share/icons/hicolor/48x48/apps/io.github.pixelwalk.ytm.png", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/ytm/README.md", mode = "644", doc = true },
+]
+
+[package.metadata.generate-rpm.requires]
+gtk4 = "*"
+libadwaita = "*"
+webkitgtk6.0 = "*"

@@ -1,0 +1,9 @@
+{
+  "uuid": "ytm-indicator@pixelwalk.github.io",
+  "name": "YouTube Music",
+  "description": "Native GNOME Shell top-bar player with live MPRIS2 seek slider and transport controls for YouTube Music.",
+  "shell-version": [
+    "51"
+  ],
+  "version": 1
+}

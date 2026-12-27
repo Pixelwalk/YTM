@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+Comment=Native GTK4/Libadwaita/WebKitGTK wrapper for YouTube Music
+Exec=ytm %U
+Icon=io.github.pixelwalk.ytm
+Terminal=false
+Categories=AudioVideo;Audio;Music;Player;
+Keywords=music;youtube;audio;streaming;
+StartupNotify=true
+StartupWMClass=io.github.pixelwalk.ytm
+Actions=Minimized;Quit;
+
+[Desktop Action Minimized]
+Name=Start in Background
+Exec=ytm --minimized
+
+[Desktop Action Quit]
+Name=Quit YouTube Music
+Exec=ytm --quit

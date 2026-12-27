@@ -1,0 +1,69 @@
+.ytm-panel-card {
+  min-width: 280px;
+  max-width: 310px;
+  padding: 12px 14px 8px 14px;
+  spacing: 10px;
+}
+
+.ytm-track-box {
+  spacing: 2px;
+}
+
+.ytm-track-title {
+  font-size: 1.02em;
+  font-weight: 700;
+}
+
+.ytm-track-artist {
+  font-size: 0.88em;
+  opacity: 0.72;
+}
+
+.ytm-progress-box {
+  spacing: 4px;
+}
+
+.ytm-seek-slider {
+  -barlevel-height: 4px;
+  -barlevel-active-background-color: -st-accent-color;
+  -slider-handle-radius: 6px;
+}
+
+.ytm-time-row {
+  padding-top: 1px;
+}
+
+.ytm-time-label {
+  font-size: 0.78em;
+  font-feature-settings: "tnum";
+  opacity: 0.68;
+}
+
+.ytm-controls-row {
+  spacing: 12px;
+  padding: 2px 0;
+}
+
+.ytm-ctrl-btn {
+  border-radius: 999px;
+  padding: 8px;
+}
+
+.ytm-ctrl-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ytm-ctrl-btn:active {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.ytm-play-btn {
+  border-radius: 999px;
+  padding: 10px;
+  background-color: -st-accent-color;
+  color: -st-accent-fg-color;
+}
+
+.ytm-play-btn:hover {
+  filter: brightness(1.1);
+}

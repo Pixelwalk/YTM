@@ -1,0 +1,23 @@
+pkgname=ytm
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Native GTK4/Libadwaita/WebKitGTK 6.0 wrapper for YouTube Music'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('gtk4' 'libadwaita' 'webkitgtk-6.0')
+makedepends=('cargo' 'pkgconf')
+
+build() {
+  cd "$startdir"
+  cargo build --release --locked
+}
+
+package() {
+  cd "$startdir"
+  install -Dm755 "target/release/ytm" "$pkgdir/usr/bin/ytm"
+  install -Dm644 "data/io.github.pixelwalk.ytm.desktop" \
+    "$pkgdir/usr/share/applications/io.github.pixelwalk.ytm.desktop"
+  install -Dm644 "data/icons/hicolor/scalable/apps/io.github.pixelwalk.ytm.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.pixelwalk.ytm.svg"
+  install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
